@@ -1,0 +1,16 @@
+# Node portable binaries
+node-portable/
+
+# Dependencies
+node_modules/
+
+# Build output
+www/
+.angular/
+
+# IDE
+.vscode/
+
+# OS files
+Thumbs.db
+.DS_Store

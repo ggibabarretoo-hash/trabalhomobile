@@ -1,0 +1,246 @@
+/* Toolbar & Headers */
+.detail-toolbar {
+  --background: #ffffff;
+  --color: #1a1a1a;
+  padding-top: 8px;
+  padding-bottom: 4px;
+}
+
+.back-btn {
+  --color: #3880ff;
+  font-weight: 600;
+}
+
+.detail-title {
+  font-family: 'Outfit', 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: -0.2px;
+  text-align: center;
+}
+
+/* Image Panel */
+.detail-img-panel {
+  background: #fdfdfd;
+  height: 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 32px;
+  border-bottom-right-radius: 32px;
+  border-bottom-left-radius: 32px;
+  box-shadow: inset 0 -40px 80px rgba(0, 0, 0, 0.02), 0 4px 16px rgba(0, 0, 0, 0.02);
+}
+
+.image-wrapper {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: floatImage 4s ease-in-out infinite;
+}
+
+.product-large-img {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.08));
+}
+
+@keyframes floatImage {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.detail-category-badge {
+  position: absolute;
+  bottom: 24px;
+  right: 24px;
+  --background: linear-gradient(135deg, #3880ff 0%, #764ba2 100%);
+  --color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(56, 128, 255, 0.25);
+}
+
+/* Info Sheet */
+.detail-info-sheet {
+  background: #ffffff;
+  border-top-left-radius: 28px;
+  border-top-right-radius: 28px;
+  margin-top: -20px;
+  position: relative;
+  z-index: 10;
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.03);
+  padding-bottom: 100px; /* Space for sticky footer drawer */
+}
+
+.detail-product-title {
+  font-family: 'Outfit', 'Inter', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #1a1a1a;
+  line-height: 1.35;
+  margin-top: 4px;
+  margin-bottom: 12px;
+}
+
+.detail-rating-row {
+  margin-bottom: 16px;
+}
+
+.detail-stars {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #555555;
+}
+
+.divider {
+  height: 1px;
+  background: #f0f0f0;
+  margin: 16px 0;
+}
+
+/* Pricing Layout */
+.detail-price-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 8px 0;
+}
+
+.price-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #888888;
+}
+
+.detail-price {
+  font-size: 2.1rem;
+  font-weight: 900;
+  color: #1a1a1a;
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+  margin-top: 2px;
+}
+
+.installment-info {
+  font-size: 0.85rem;
+  color: #666666;
+  margin-top: 4px;
+}
+
+.installment-info strong {
+  color: #1a1a1a;
+  font-weight: 700;
+}
+
+/* Description Section */
+.description-section {
+  margin: 20px 0;
+}
+
+.description-section h3 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #1a1a1a;
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+
+.description-text {
+  font-size: 0.95rem;
+  color: #555555;
+  line-height: 1.6;
+  margin: 0;
+  text-align: justify;
+}
+
+/* Specs Grid */
+.specs-grid {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  background: #f8f9fc;
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.02);
+}
+
+.spec-item {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  text-align: center;
+}
+
+.spec-title {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #888888;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.spec-value {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+/* Sticky Action Footer Drawer */
+.detail-footer-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.06);
+  border-top: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.action-toolbar {
+  --background: transparent;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.cart-btn {
+  --border-radius: 12px;
+  --border-width: 2px;
+  --color: #3880ff;
+  --border-color: #3880ff;
+  font-weight: 700;
+  height: 48px;
+  font-size: 0.9rem;
+}
+
+.buy-btn {
+  --background: linear-gradient(135deg, #3880ff 0%, #764ba2 100%);
+  --background-activated: linear-gradient(135deg, #2a6ed2 0%, #5d3587 100%);
+  --border-radius: 12px;
+  --color: #ffffff;
+  font-weight: 700;
+  height: 48px;
+  font-size: 0.9rem;
+  box-shadow: 0 4px 12px rgba(56, 128, 255, 0.25);
+}
+
+/* Skeletons */
+.skeleton-image {
+  background: #f0f2f5;
+  border-radius: 20px;
+}
+
+.skeleton-body {
+  display: flex;
+  flex-direction: column;
+}

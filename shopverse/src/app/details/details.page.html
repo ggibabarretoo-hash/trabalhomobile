@@ -1,0 +1,140 @@
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar class="detail-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text="Voltar" class="back-btn"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="detail-title">
+      Detalhes
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <!-- Skeleton Loading State -->
+  @if (isLoading) {
+    <div class="ion-padding">
+      <div class="skeleton-image">
+        <ion-skeleton-text [animated]="true" style="width: 100%; height: 320px; border-radius: 20px;"></ion-skeleton-text>
+      </div>
+      <div class="skeleton-body ion-padding-top">
+        <ion-skeleton-text [animated]="true" style="width: 30%; height: 16px;"></ion-skeleton-text>
+        <ion-skeleton-text [animated]="true" style="width: 95%; height: 28px; margin-top: 12px;"></ion-skeleton-text>
+        <ion-skeleton-text [animated]="true" style="width: 60%; height: 20px; margin-top: 8px;"></ion-skeleton-text>
+        <ion-skeleton-text [animated]="true" style="width: 40%; height: 32px; margin-top: 16px;"></ion-skeleton-text>
+        <ion-skeleton-text [animated]="true" style="width: 100%; height: 100px; margin-top: 24px; border-radius: 12px;"></ion-skeleton-text>
+      </div>
+    </div>
+  }
+
+  <!-- Error Connection Feedback -->
+  @if (hasError && !isLoading) {
+    <div class="feedback-container error-container ion-padding ion-text-center">
+      <div class="feedback-icon-box error-box">
+        ⚠️
+      </div>
+      <h3>Produto não encontrado</h3>
+      <p>Ocorreu um erro ao buscar as informações detalhadas deste produto.</p>
+      <ion-button fill="solid" class="retry-btn" (click)="loadProductDetails()">
+        Tentar Novamente
+      </ion-button>
+    </div>
+  }
+
+  <!-- Loaded Product Detail Page -->
+  @if (product && !isLoading && !hasError) {
+    <div class="product-detail-container">
+      
+      <!-- Premium Curved Image Panel -->
+      <div class="detail-img-panel">
+        <div class="image-wrapper">
+          <img [src]="product.image" [alt]="product.title" class="product-large-img" />
+        </div>
+        <ion-badge class="detail-category-badge">{{ product.category | titlecase }}</ion-badge>
+      </div>
+
+      <!-- Detail Info Sheet -->
+      <div class="detail-info-sheet ion-padding">
+        
+        <!-- Product Title -->
+        <h1 class="detail-product-title">{{ product.title }}</h1>
+        
+        <!-- Ratings Row -->
+        <div class="detail-rating-row">
+          <!-- Custom Pipe: ratingStars -->
+          <span class="detail-stars">{{ product.rating | ratingStars }}</span>
+        </div>
+
+        <!-- Divider line -->
+        <div class="divider"></div>
+
+        <!-- Pricing Tag -->
+        <div class="detail-price-row">
+          <div class="price-info">
+            <span class="price-label">Preço à vista</span>
+            <!-- Built-in Pipe: currency -->
+            <span class="detail-price">{{ product.price | currency:'USD':'symbol':'1.2-2' }}</span>
+          </div>
+          <div class="installment-info">
+            <span>Ou em até 10x de <strong>{{ (product.price / 10) | currency:'USD' }}</strong> sem juros</span>
+          </div>
+        </div>
+
+        <!-- Divider line -->
+        <div class="divider"></div>
+
+        <!-- Product Description -->
+        <div class="description-section">
+          <h3>Descrição do Produto</h3>
+          <p class="description-text">{{ product.description }}</p>
+        </div>
+
+        <!-- Features Quick Specs -->
+        <div class="specs-grid ion-margin-vertical">
+          <div class="spec-item">
+            <span class="spec-title">CÓDIGO DE REF</span>
+            <span class="spec-value">SV-00{{ product.id }}</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-title">CATEGORIA</span>
+            <span class="spec-value">{{ product.category | titlecase }}</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-title">ENTREGA</span>
+            <span class="spec-value">Disponível ⚡</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  }
+</ion-content>
+
+<!-- Premium Floating Action Checkout Drawer -->
+@if (product && !isLoading && !hasError) {
+  <ion-footer class="ion-no-border detail-footer-bar">
+    <ion-toolbar class="action-toolbar ion-padding-horizontal">
+      <ion-grid class="ion-no-padding">
+        <ion-row class="ion-align-items-center">
+          <ion-col size="6">
+            <ion-button expand="block" fill="outline" class="cart-btn" (click)="addToCart()" [disabled]="isAddingToCart || isBought">
+              @if (isAddingToCart) {
+                <ion-spinner name="crescent" size="small"></ion-spinner>
+              } @else {
+                🛒 + Carrinho
+              }
+            </ion-button>
+          </ion-col>
+          <ion-col size="6">
+            <ion-button expand="block" fill="solid" class="buy-btn" (click)="buyNow()" [disabled]="isAddingToCart || isBought">
+              @if (isBought) {
+                <ion-spinner name="crescent" size="small" color="light"></ion-spinner>
+              } @else {
+                Comprar Agora
+              }
+            </ion-button>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-toolbar>
+  </ion-footer>
+}

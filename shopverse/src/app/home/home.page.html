@@ -1,0 +1,132 @@
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar class="header-toolbar">
+    <ion-title class="brand-title">
+      Shop<span class="brand-highlight">Verse</span>
+    </ion-title>
+  </ion-toolbar>
+  <ion-toolbar class="search-toolbar">
+    <ion-searchbar 
+      placeholder="Buscar produtos ou marcas..." 
+      (ionInput)="onSearch($event)" 
+      [debounce]="250"
+      class="custom-searchbar">
+    </ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <!-- Promo Banner -->
+  <div class="promo-banner">
+    <div class="promo-content">
+      <span class="promo-tag">ESPECIAL</span>
+      <h2>Coleção Exclusiva ✨</h2>
+      <p>Estilo e elegância com entrega rápida em todo o país.</p>
+    </div>
+  </div>
+
+  <!-- Dynamic Category Filter Chips -->
+  <div class="category-header">
+    <h5>Categorias</h5>
+  </div>
+  <div class="category-scroll-container">
+    <div class="category-track">
+      <ion-chip 
+        [class.active-chip]="selectedCategory === 'todos'" 
+        (click)="selectCategory('todos')"
+        class="category-chip">
+        Todos
+      </ion-chip>
+      @for (cat of categories; track cat) {
+        <ion-chip 
+          [class.active-chip]="selectedCategory === cat" 
+          (click)="selectCategory(cat)"
+          class="category-chip">
+          {{ cat | titlecase }}
+        </ion-chip>
+      }
+    </div>
+  </div>
+
+  <!-- Skeleton Loading State -->
+  @if (isLoading) {
+    <ion-grid class="ion-no-padding ion-padding-bottom">
+      <ion-row class="ion-padding-horizontal">
+        @for (skeleton of skeletons; track $index) {
+          <ion-col size="12" size-sm="6" size-md="4" size-lg="3">
+            <ion-card class="product-card skeleton-card">
+              <div class="skeleton-img-placeholder">
+                <ion-skeleton-text [animated]="true" style="width: 100%; height: 100%;"></ion-skeleton-text>
+              </div>
+              <ion-card-header class="ion-no-padding ion-padding-top ion-padding-horizontal">
+                <ion-skeleton-text [animated]="true" style="width: 40%; height: 12px;"></ion-skeleton-text>
+                <ion-skeleton-text [animated]="true" style="width: 90%; height: 18px; margin-top: 8px;"></ion-skeleton-text>
+              </ion-card-header>
+              <ion-card-content class="ion-padding">
+                <ion-skeleton-text [animated]="true" style="width: 30%; height: 24px;"></ion-skeleton-text>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+        }
+      </ion-row>
+    </ion-grid>
+  }
+
+  <!-- Error Connection Feedback -->
+  @if (hasError && !isLoading) {
+    <div class="feedback-container error-container ion-padding ion-text-center">
+      <div class="feedback-icon-box error-box">
+        ⚠️
+      </div>
+      <h3>Erro de Conexão</h3>
+      <p>Não conseguimos buscar os dados da API. Por favor, tente de novo.</p>
+      <ion-button fill="solid" class="retry-btn" (click)="loadProducts()">
+        Tentar Novamente
+      </ion-button>
+    </div>
+  }
+
+  <!-- Empty Results State -->
+  @if (filteredProducts.length === 0 && !isLoading && !hasError) {
+    <div class="feedback-container empty-container ion-padding ion-text-center">
+      <div class="feedback-icon-box empty-box">
+        🔍
+      </div>
+      <h3>Nenhum Produto</h3>
+      <p>Nenhum produto corresponde à busca "{{ searchQuery }}".</p>
+    </div>
+  }
+
+  <!-- Main Product Grid Catalog -->
+  @if (filteredProducts.length > 0 && !isLoading && !hasError) {
+    <ion-grid class="ion-no-padding ion-padding-bottom">
+      <ion-row class="ion-padding-horizontal">
+        @for (product of filteredProducts; track product.id) {
+          <ion-col size="12" size-sm="6" size-md="4" size-lg="3" class="ion-no-padding">
+            <ion-card appCardHover class="product-card" (click)="viewDetails(product.id)">
+              <div class="card-img-container">
+                <img [src]="product.image" [alt]="product.title" class="product-img" loading="lazy" />
+                <ion-badge class="category-badge">{{ product.category | titlecase }}</ion-badge>
+              </div>
+              <ion-card-header class="ion-no-padding ion-padding-top ion-padding-horizontal">
+                <div class="rating-row">
+                  <!-- Custom Pipe: ratingStars -->
+                  <span class="rating-stars">{{ product.rating | ratingStars }}</span>
+                </div>
+                <ion-card-title class="product-title">{{ product.title }}</ion-card-title>
+              </ion-card-header>
+              <ion-card-content class="card-footer ion-no-padding ion-padding-bottom ion-padding-horizontal">
+                <div class="price-row">
+                  <!-- Built-in Pipe: currency -->
+                  <span class="price-tag">{{ product.price | currency:'USD':'symbol':'1.2-2' }}</span>
+                  <ion-button fill="clear" class="action-btn ion-no-margin ion-no-padding">
+                    Ver Mais
+                  </ion-button>
+                </div>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+        }
+      </ion-row>
+    </ion-grid>
+  }
+</ion-content>
